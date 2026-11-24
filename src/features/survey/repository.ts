@@ -1,9 +1,10 @@
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import "server-only";
 
 import { type DbOrTx, db } from "@/server/db/client";
 import {
   answers,
+  assessments,
   businesses,
   dimensions,
   instruments,
@@ -159,4 +160,44 @@ export async function markSubmitted(exec: DbOrTx, responseId: string) {
 
 function sqlExcluded(column: string) {
   return sql.raw(`excluded.${column}`);
+}
+
+/**
+ * Anggota aktif yang belum mengirim final pada periode yang masih terbuka (belum ada respons,
+ * atau masih draf). Hanya kontak dan konteks periode; tidak ada isi jawaban.
+ */
+export async function findPendingReminders() {
+  return db
+    .select({
+      email: user.email,
+      name: user.name,
+      role: memberships.role,
+      businessName: businesses.name,
+      assessmentId: assessments.id,
+      assessmentLabel: assessments.label,
+      openedAt: assessments.openedAt,
+    })
+    .from(assessments)
+    .innerJoin(businesses, eq(businesses.id, assessments.businessId))
+    .innerJoin(
+      memberships,
+      and(eq(memberships.businessId, assessments.businessId), eq(memberships.status, "ACTIVE")),
+    )
+    .innerJoin(user, eq(user.id, memberships.userId))
+    .leftJoin(
+      responses,
+      and(
+        eq(responses.assessmentId, assessments.id),
+        eq(responses.userId, memberships.userId),
+        eq(responses.status, "SUBMITTED"),
+      ),
+    )
+    .where(
+      and(
+        eq(assessments.status, "OPEN"),
+        isNull(businesses.deletedAt),
+        eq(businesses.isDemo, false),
+        isNull(responses.id),
+      ),
+    );
 }
