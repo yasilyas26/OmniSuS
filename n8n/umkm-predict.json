@@ -1,0 +1,41 @@
+{
+  "name": "umkm-predict",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "predict", "responseMode": "responseNode", "options": { "allowedOrigins": "*" } },
+      "name": "Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0], "webhookId": "umkm-predict"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ASUMSI KB-2: 10 butir, skor bulat 0-4, total 0-40. Sesuaikan dengan KB-2 aslinya.\nconst body = $input.first().json.body ?? {};\nconst skor = body.skor;\nconst N = 10, MIN = 0, MAX = 4;\n\nif (!Array.isArray(skor) || skor.length !== N) {\n  return [{ json: { success: false, error: `skor harus array berisi ${N} angka` } }];\n}\nconst bad = skor.findIndex(v => !Number.isInteger(v) || v < MIN || v > MAX);\nif (bad !== -1) {\n  return [{ json: { success: false, error: `skor[${bad}] harus bilangan bulat ${MIN}-${MAX}` } }];\n}\n\nconst total = skor.reduce((a, b) => a + b, 0);\nconst kategori = total < 13 ? 'Prioritas Intervensi' : total < 28 ? 'Cukup' : 'Baik';\nreturn [{ json: { success: true, total, maksimum: N * MAX, kategori } }];"
+      },
+      "name": "Validasi & Hitung", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "version": 2, "caseSensitive": true, "typeValidation": "strict" },
+          "combinator": "and",
+          "conditions": [
+            { "id": "c1", "leftValue": "={{ $json.success }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ]
+        }
+      },
+      "name": "Sukses?", "type": "n8n-nodes-base.if", "typeVersion": 2.2, "position": [440, 0]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}", "options": { "responseCode": 200 } },
+      "name": "Respond 200", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [660, -80]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}", "options": { "responseCode": 400 } },
+      "name": "Respond 400", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [660, 80]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Validasi & Hitung", "type": "main", "index": 0 }]] },
+    "Validasi & Hitung": { "main": [[{ "node": "Sukses?", "type": "main", "index": 0 }]] },
+    "Sukses?": { "main": [[{ "node": "Respond 200", "type": "main", "index": 0 }], [{ "node": "Respond 400", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
