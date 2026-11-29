@@ -65,15 +65,13 @@ export function CloseAssessmentDialog({
         <DialogHeader>
           <DialogTitle>Tutup periode ini?</DialogTitle>
           <DialogDescription>
-            Hasil dihitung lalu disimpan dan tidak bisa diubah lagi. Karyawan tidak bisa mengisi
-            setelah periode ditutup.
+            Hasil langsung dihitung dan tidak bisa diubah. Karyawan tidak bisa mengisi lagi.
           </DialogDescription>
         </DialogHeader>
 
         {enoughEmployees ? (
           <p className="text-sm">
-            {employeeSubmittedCount} karyawan sudah mengirim final. Data karyawan akan ikut
-            dihitung.
+            {employeeSubmittedCount} karyawan sudah mengirim. Datanya ikut dihitung.
           </p>
         ) : (
           <label className="flex items-start gap-3 text-sm">
@@ -84,9 +82,8 @@ export function CloseAssessmentDialog({
               onChange={(event) => setWithoutEmployees(event.target.checked)}
             />
             <span>
-              Baru {employeeSubmittedCount} karyawan yang mengirim final (minimal{" "}
-              {minEmployeeResponses} agar jawaban tetap anonim). Saya sadar, tutup tanpa data
-              karyawan.
+              Baru {employeeSubmittedCount} karyawan mengirim (minimal {minEmployeeResponses} agar
+              tetap anonim). Tutup tanpa data karyawan.
             </span>
           </label>
         )}

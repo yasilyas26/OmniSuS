@@ -19,7 +19,7 @@ export function ErrorState({ reset, homeHref = "/", homeLabel = "Ke beranda" }: 
       <StatusPage
         code="500"
         title="Ada yang tidak beres"
-        description="Halaman ini gagal dimuat. Coba lagi sebentar; jika masih terjadi, kembali ke halaman utama."
+        description="Halaman gagal dimuat. Coba lagi, atau kembali ke beranda."
         actions={
           <>
             <Button onClick={reset}>Coba lagi</Button>

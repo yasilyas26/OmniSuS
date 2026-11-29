@@ -23,7 +23,7 @@ export default async function AdminHistoryPage() {
     <div className="space-y-6">
       <PageHeader
         title="Riwayat perubahan"
-        description="100 perubahan terakhir oleh admin dan penghapusan UMKM. Hanya metadata; tidak ada jawaban atau data pribadi."
+        description="100 aktivitas terakhir. Hanya metadata, tanpa jawaban atau data pribadi."
       />
       <Panel title="Aktivitas terbaru">
         {entries.length === 0 ? (

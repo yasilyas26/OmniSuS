@@ -3,17 +3,11 @@ import "server-only";
 import { env } from "@/env";
 import { assessmentsService } from "@/features/assessments";
 import { resultsService } from "@/features/results";
-import { sendDirect } from "@/server/mailer";
+import { deliver } from "@/server/deliver";
 import type { Member } from "@/server/member";
-import { type N8nEvent, notifyN8n } from "@/server/n8n";
 
 import { allSubmittedEmail, resultEmail, surveySubmittedEmail } from "./email";
 import { findOwnerContact, findUserContact } from "./repository";
-
-/** Pakai n8n bila aktif dan menerima; bila tidak, aplikasi mengirim email sendiri lewat SMTP. */
-async function deliver(payload: N8nEvent) {
-  if (!(await notifyN8n(payload))) await sendDirect(payload);
-}
 
 /**
  * Penerima email yang ditujukan ke pemilik: pemilik sendiri, ditambah email usaha bila diisi dan

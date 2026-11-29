@@ -19,9 +19,8 @@ export default async function InstrumentsPage() {
       <div className="space-y-6">
         <Alert>
           <AlertDescription>
-            Versi yang sudah aktif atau sudah dijawab tidak bisa diubah, supaya hasil lama tetap
-            sah. Untuk mengubah butir: <strong>Buat versi baru</strong> (draf), ubah butirnya, lalu{" "}
-            <strong>Aktifkan</strong>. Pengisian yang sedang berjalan tetap memakai versi lamanya.
+            Versi aktif atau yang sudah dijawab tidak bisa diedit. Untuk mengubah:{" "}
+            <strong>Buat versi baru</strong>, edit butirnya, lalu <strong>Aktifkan</strong>.
           </AlertDescription>
         </Alert>
         <Card>

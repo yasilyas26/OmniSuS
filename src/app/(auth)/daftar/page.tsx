@@ -16,9 +16,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/daftar"
     <Card>
       <CardHeader>
         <CardTitle>Daftar sebagai pemilik UMKM</CardTitle>
-        <CardDescription>
-          Karyawan tidak mendaftar di sini; mereka masuk lewat tautan undangan dari pemilik.
-        </CardDescription>
+        <CardDescription>Khusus pemilik. Karyawan masuk lewat tautan undangan.</CardDescription>
       </CardHeader>
       <CardContent>
         <RegisterForm defaultEmail={defaultEmail} />

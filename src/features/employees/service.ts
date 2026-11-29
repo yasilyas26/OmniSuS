@@ -7,8 +7,10 @@ import { generateToken, hashToken } from "@/lib/token";
 import { writeAudit } from "@/server/audit";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
+import { deliver } from "@/server/deliver";
 import type { Member } from "@/server/member";
 
+import { invitationEmail } from "./email";
 import {
   claimInvitation,
   deleteInvitationForBusiness,
@@ -43,6 +45,34 @@ async function findUsableInvitation(token: string) {
     return undefined;
   }
   return invitation;
+}
+
+/** Kegagalan kirim email tidak boleh menggagalkan undangan: tautan tetap tampil untuk pemilik. */
+async function sendInvitationEmail(params: {
+  businessId: string;
+  name: string;
+  email: string;
+  inviteUrl: string;
+  expiresAt: Date;
+}) {
+  try {
+    const businessName = (await findBusinessNameById(params.businessId)) ?? "UMKM";
+    await deliver({
+      event: "employee.invited",
+      businessName,
+      link: params.inviteUrl,
+      expiresAt: params.expiresAt.toISOString(),
+      recipient: { email: params.email, name: params.name },
+      email: invitationEmail({
+        name: params.name,
+        businessName,
+        link: params.inviteUrl,
+        expiresAt: params.expiresAt,
+      }),
+    });
+  } catch (error) {
+    console.error("Email undangan dilewati:", error instanceof Error ? error.message : error);
+  }
 }
 
 export const employeesService = {
@@ -83,8 +113,16 @@ export const employeesService = {
       });
     });
 
-    // Token mentah hanya dikembalikan di sini; yang tersimpan hanya hash-nya.
-    return { inviteUrl: `${env.APP_URL}/undangan/${token}`, expiresAt };
+    // Token mentah hanya dikembalikan di sini dan dikirim ke email karyawan; yang tersimpan hanya hash-nya.
+    const inviteUrl = `${env.APP_URL}/undangan/${token}`;
+    await sendInvitationEmail({
+      businessId: member.businessId,
+      name: input.name,
+      email: input.email,
+      inviteUrl,
+      expiresAt,
+    });
+    return { inviteUrl, expiresAt };
   },
 
   async cancelInvitation(member: Member, invitationId: string) {

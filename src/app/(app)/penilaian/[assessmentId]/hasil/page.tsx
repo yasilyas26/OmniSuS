@@ -51,8 +51,8 @@ export default async function ResultsPage({
             <CardHeader>
               <CardTitle>Gap persepsi pemilik vs karyawan</CardTitle>
               <CardDescription>
-                Gap = skor pemilik − skor karyawan. Pemilik menilai dirinya sendiri, jadi selisih
-                menunjukkan perbedaan persepsi, bukan siapa yang benar.
+                Gap = skor pemilik − skor karyawan. Ini selisih persepsi, bukan soal siapa yang
+                benar.
               </CardDescription>
             </CardHeader>
             <CardContent>

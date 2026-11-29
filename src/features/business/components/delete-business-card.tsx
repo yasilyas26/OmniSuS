@@ -45,8 +45,8 @@ export function DeleteBusinessCard({ businessName }: { businessName: string }) {
       <div className="space-y-1">
         <h2 className="font-medium text-destructive">Hapus UMKM</h2>
         <p className="text-sm text-muted-foreground">
-          Seluruh anggota tidak bisa masuk dan usahamu keluar dari statistik publik. Data disimpan{" "}
-          {DELETION_GRACE_DAYS} hari dan bisa dipulihkan oleh admin, setelah itu dihapus permanen.
+          Semua anggota tidak bisa masuk. Kamu punya {DELETION_GRACE_DAYS} hari untuk memulihkannya,
+          setelah itu data dihapus permanen.
         </p>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -57,8 +57,7 @@ export function DeleteBusinessCard({ businessName }: { businessName: string }) {
           <DialogHeader>
             <DialogTitle>Hapus {businessName}?</DialogTitle>
             <DialogDescription>
-              Ketik nama usaha di bawah untuk mengonfirmasi. Kamu dan semua karyawan akan langsung
-              keluar dari aplikasi.
+              Ketik nama usaha untuk konfirmasi. Kamu dan semua karyawan langsung keluar.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">

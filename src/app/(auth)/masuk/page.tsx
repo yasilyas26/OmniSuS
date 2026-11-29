@@ -29,14 +29,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/masuk">) {
       <Card>
         <CardHeader>
           <CardTitle>Masuk</CardTitle>
-          <CardDescription>Masuk untuk melihat atau mengisi penilaian UMKM.</CardDescription>
+          <CardDescription>Masuk untuk mengisi atau melihat penilaian.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {nonaktif ? (
             <Alert variant="destructive">
               <AlertDescription>
-                Akun Anda dinonaktifkan oleh pemilik UMKM. Hubungi pemilik untuk mengaktifkannya
-                kembali.
+                Akunmu dinonaktifkan pemilik. Hubungi pemilik untuk mengaktifkannya.
               </AlertDescription>
             </Alert>
           ) : null}

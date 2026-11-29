@@ -1,13 +1,13 @@
 import "server-only";
 
 import { env } from "@/env";
+import type { RenderedEmail } from "@/lib/email-layout";
 
 const TIMEOUT_MS = 5000;
 
 type Recipient = { email: string; name: string };
 
-/** Email yang sudah dirender aplikasi; n8n hanya mengirimkannya apa adanya. */
-export type RenderedEmail = { subject: string; html: string; text: string };
+export type { RenderedEmail };
 
 export type N8nEvent = (
   | {
@@ -24,6 +24,13 @@ export type N8nEvent = (
       assessmentLabel: string;
       businessName: string;
       link: string;
+      recipient: Recipient;
+    }
+  | {
+      event: "employee.invited";
+      businessName: string;
+      link: string;
+      expiresAt: string;
       recipient: Recipient;
     }
   | {

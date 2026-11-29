@@ -13,7 +13,7 @@ export default async function DimensionsPage() {
     <>
       <PageHeader
         title="Faktor"
-        description="Nama dan deskripsi faktor tampil di hasil penilaian dan landing page. Kode dan sifat gap tidak bisa diubah."
+        description="Nama dan deskripsi tampil di hasil dan landing page. Kode dan sifat gap tidak bisa diubah."
       />
       <div className="space-y-6">
         {dimensions.map((dimension) => (

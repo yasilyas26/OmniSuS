@@ -97,8 +97,8 @@ export function DraftActions({ instrumentId, code, issues }: EditorActionsProps)
           <DialogHeader>
             <DialogTitle>Aktifkan {code}?</DialogTitle>
             <DialogDescription>
-              Pengisian baru akan memakai versi ini. Respons yang sudah ada tetap memakai versi
-              lamanya, dan setelah aktif versi ini tidak bisa diubah lagi.
+              Pengisian baru memakai versi ini. Respons lama tidak berubah. Setelah aktif, versi ini
+              tidak bisa diedit.
             </DialogDescription>
           </DialogHeader>
           <FormMessage message={error} />
@@ -121,7 +121,7 @@ export function DraftActions({ instrumentId, code, issues }: EditorActionsProps)
           <DialogHeader>
             <DialogTitle>Hapus draf {code}?</DialogTitle>
             <DialogDescription>
-              Seluruh butir pada draf ini ikut terhapus. Versi aktif tidak terpengaruh.
+              Semua butir di draf ini ikut terhapus. Versi aktif aman.
             </DialogDescription>
           </DialogHeader>
           <FormMessage message={error} />

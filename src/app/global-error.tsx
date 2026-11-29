@@ -15,7 +15,7 @@ export default function GlobalError({
         <p className="text-8xl leading-none font-light text-primary">500</p>
         <h1 className="text-2xl font-medium tracking-tight">Ada yang tidak beres</h1>
         <p className="max-w-md text-muted-foreground">
-          Aplikasi gagal dimuat. Coba lagi sebentar; jika masih terjadi, muat ulang halaman.
+          Aplikasi gagal dimuat. Coba lagi, atau muat ulang halaman.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button

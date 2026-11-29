@@ -90,9 +90,7 @@ export function QuestionRowActions({ instrumentId, question, dimensions, isFirst
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Hapus butir {question.key}?</DialogTitle>
-              <DialogDescription>
-                Butir dihapus dari versi draf ini saja. Versi yang sudah aktif tidak terpengaruh.
-              </DialogDescription>
+              <DialogDescription>Hanya dihapus dari draf ini. Versi aktif aman.</DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <Button variant="ghost" onClick={() => setConfirmOpen(false)}>

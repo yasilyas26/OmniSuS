@@ -17,8 +17,7 @@ export default async function InvitationPage({ params }: PageProps<"/undangan/[t
         <CardHeader>
           <CardTitle>Tautan tidak berlaku</CardTitle>
           <CardDescription>
-            Tautan undangan ini tidak valid, sudah dipakai, atau sudah kedaluwarsa. Minta pemilik
-            UMKM membuat tautan baru.
+            Tautan ini sudah dipakai atau kedaluwarsa. Minta pemilik mengirim undangan baru.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -35,8 +34,8 @@ export default async function InvitationPage({ params }: PageProps<"/undangan/[t
       <CardHeader>
         <CardTitle>Halo, {invitation.name}</CardTitle>
         <CardDescription>
-          Kamu diundang bergabung ke <strong>{invitation.businessName}</strong> dengan email{" "}
-          {invitation.email}. Buat kata sandi untuk mengaktifkan akunmu.
+          Kamu diundang ke <strong>{invitation.businessName}</strong> ({invitation.email}). Buat
+          kata sandi untuk mulai.
         </CardDescription>
       </CardHeader>
       <CardContent>

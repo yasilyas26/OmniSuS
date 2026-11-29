@@ -9,7 +9,7 @@ export default function NotFound() {
       fullScreen
       code="404"
       title="Halaman tidak ditemukan"
-      description="Halaman yang kamu cari tidak ada, atau kamu tidak punya akses ke sana."
+      description="Halaman tidak ada, atau kamu tidak punya akses."
       actions={
         <Button asChild>
           <Link href="/">Ke beranda</Link>

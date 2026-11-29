@@ -61,7 +61,7 @@ async function OwnerPanel({ open, member }: PanelProps) {
       <Panel title="Mulai penilaian" icon={<CalendarClock className="size-4" />}>
         <div className="space-y-4">
           <p className="max-w-prose text-muted-foreground">
-            Undang karyawan, lalu buka periode penilaian untuk melihat kondisi internal usahamu.
+            Undang karyawan, lalu buka periode untuk melihat kondisi usahamu.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="outline">
@@ -124,7 +124,7 @@ async function EmployeePanel({ open, member }: PanelProps) {
     return (
       <Panel title="Belum ada penilaian" icon={<CalendarClock className="size-4" />}>
         <p className="max-w-prose text-muted-foreground">
-          Pemilik belum membuka periode penilaian. Kamu bisa mengisi survei begitu periode dibuka.
+          Belum ada periode yang dibuka. Kamu bisa mengisi setelah pemilik membukanya.
         </p>
       </Panel>
     );

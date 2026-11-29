@@ -23,7 +23,7 @@ export default async function AdminBusinessesPage() {
     <div className="space-y-6">
       <PageHeader
         title="UMKM terdaftar"
-        description="UMKM yang dihapus pemiliknya bisa dipulihkan selama masa tenggang. Hapus permanen lewat CLI: pnpm data:purge."
+        description="UMKM yang dihapus bisa dipulihkan selama masa tenggang. Hapus permanen: pnpm data:purge."
       />
       <Panel title={`${businesses.length} UMKM`}>
         <Table>

@@ -23,8 +23,8 @@ export default async function BusinessDeletedPage() {
         <CardTitle>UMKM ini sudah dihapus</CardTitle>
         <CardDescription>
           {canRestore
-            ? `Akses ke data usaha ditutup. Data masih tersimpan ${status.daysLeft} hari lagi (masa tenggang ${DELETION_GRACE_DAYS} hari). Pulihkan sekarang untuk membukanya kembali.`
-            : `Akses ke data usaha ditutup. Data tersimpan ${DELETION_GRACE_DAYS} hari sejak dihapus; hubungi pemilik atau admin OmniSUS bila ingin memulihkannya.`}
+            ? `Akses ditutup. Data masih tersimpan ${status.daysLeft} hari lagi. Pulihkan untuk membukanya kembali.`
+            : `Akses ditutup. Data tersimpan ${DELETION_GRACE_DAYS} hari sejak dihapus. Hubungi pemilik atau admin untuk memulihkannya.`}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

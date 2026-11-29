@@ -108,8 +108,8 @@ export function EmployeeRowActions(props: Props) {
               }
               description={
                 props.status === "ACTIVE"
-                  ? "Karyawan ini tidak bisa masuk dan mengisi kuesioner sampai diaktifkan lagi. Datanya tetap tersimpan."
-                  : "Karyawan ini bisa masuk dan mengisi kuesioner lagi."
+                  ? "Karyawan tidak bisa masuk sampai diaktifkan lagi. Datanya tetap aman."
+                  : "Karyawan bisa masuk dan mengisi lagi."
               }
               confirmLabel={props.status === "ACTIVE" ? "Nonaktifkan" : "Aktifkan"}
               pendingLabel="Memproses…"
@@ -135,7 +135,7 @@ export function EmployeeRowActions(props: Props) {
                 </Button>
               }
               title={`Hapus ${props.name}?`}
-              description="Akun karyawan ini dihapus permanen dan tidak bisa dikembalikan. Jawabannya pada periode yang belum ditutup ikut terhapus; skor periode yang sudah ditutup tidak berubah. Email-nya bisa diundang lagi nanti. Bila hanya ingin menutup aksesnya sementara, pakai Nonaktifkan."
+              description="Akun dihapus permanen. Jawaban di periode yang masih terbuka ikut hilang; hasil periode yang sudah ditutup tidak berubah. Untuk menutup akses sementara, pakai Nonaktifkan."
               confirmLabel="Hapus permanen"
               pendingLabel="Menghapus…"
               onConfirm={() =>

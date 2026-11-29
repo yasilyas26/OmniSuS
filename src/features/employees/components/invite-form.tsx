@@ -73,13 +73,13 @@ export function InviteForm() {
         </FieldGroup>
         <FormMessage message={formError} />
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Membuat tautan…" : "Buat tautan undangan"}
+          {isPending ? "Mengirim…" : "Kirim undangan"}
         </Button>
       </form>
 
       {created ? (
         <div className="space-y-2 rounded-lg border bg-muted/40 p-4" role="status">
-          <p className="text-sm font-medium">Tautan undangan siap dibagikan</p>
+          <p className="text-sm font-medium">Undangan dikirim ke email karyawan</p>
           <div className="flex gap-2">
             <Input
               readOnly
@@ -93,8 +93,8 @@ export function InviteForm() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Tautan ini hanya ditampilkan sekali dan berlaku sampai {formatDate(created.expiresAt)}.
-            Karyawan menetapkan kata sandinya sendiri.
+            Belum masuk? Salin tautan ini dan kirim lewat WhatsApp. Tautan tampil sekali dan berlaku
+            sampai {formatDate(created.expiresAt)}.
           </p>
         </div>
       ) : null}

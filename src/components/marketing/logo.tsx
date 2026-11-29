@@ -47,8 +47,8 @@ export function Logo({
     <Link href={href} aria-label="OmniSUS" className={cn("flex items-center gap-2", className)}>
       <LogoMark inverse={inverse} />
       <span className="text-xl font-semibold leading-none tracking-tight">
-        <span className={inverse ? undefined : "text-[#1f4e9a] dark:text-sky-300"}>Omni</span>
-        <span className={inverse ? undefined : "text-[#2a6fae] dark:text-sky-200"}>SUS</span>
+        <span className={inverse ? undefined : "text-[#1f4e9a] dark:text-white"}>Omni</span>
+        <span className={inverse ? undefined : "text-[#2a6fae] dark:text-white"}>SUS</span>
       </span>
     </Link>
   );

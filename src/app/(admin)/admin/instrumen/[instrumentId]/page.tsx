@@ -54,8 +54,7 @@ export default async function InstrumentEditorPage({
             <CardHeader>
               <CardTitle>Draf yang bisa disunting</CardTitle>
               <CardDescription>
-                Tambah, ubah, urutkan, atau hapus butir. Perubahan baru berlaku setelah versi ini
-                diaktifkan.
+                Tambah, ubah, atau hapus butir. Berlaku setelah versi ini diaktifkan.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -90,9 +89,9 @@ export default async function InstrumentEditorPage({
             <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
               <span>
                 {instrument.isActive
-                  ? "Versi ini sedang aktif sehingga tidak bisa diubah."
-                  : `Versi ini sudah dipakai ${responseCount} respons sehingga tidak bisa diubah.`}{" "}
-                Untuk mengubah butir, buat versi baru.
+                  ? "Versi ini sedang aktif dan tidak bisa diedit."
+                  : `Versi ini sudah dipakai ${responseCount} respons dan tidak bisa diedit.`}{" "}
+                Buat versi baru untuk mengubahnya.
               </span>
               <CreateDraftButton instrumentId={instrument.id} label="Buat versi baru dari ini" />
             </AlertDescription>

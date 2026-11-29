@@ -25,7 +25,7 @@ export default async function LandingEditorPage({ searchParams }: PageProps<"/ad
     <>
       <PageHeader
         title="Konten landing page"
-        description="Ubah teks per bagian dan per bahasa. Perubahan langsung tampil di situs publik."
+        description="Ubah teks per bagian dan bahasa. Langsung tampil di situs publik."
         actions={
           <Button asChild variant="outline" size="sm">
             <Link href="/" target="_blank">

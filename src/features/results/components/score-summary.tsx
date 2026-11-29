@@ -58,8 +58,8 @@ export function ScoreSummary({
         {employeeDataHidden ? (
           <Alert role="status">
             <AlertDescription>
-              Data karyawan tidak cukup untuk ditampilkan secara anonim (minimal{" "}
-              {minEmployeeResponses} responden). Skor di atas hanya memakai penilaian pemilik.
+              Karyawan yang mengisi kurang dari {minEmployeeResponses}, jadi skor ini hanya dari
+              penilaian pemilik.
             </AlertDescription>
           </Alert>
         ) : null}

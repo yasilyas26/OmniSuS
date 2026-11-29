@@ -32,7 +32,7 @@ export default async function AssessmentsPage() {
             <CardHeader>
               <CardTitle>Periode berjalan: {open.label}</CardTitle>
               <CardDescription>
-                Isi kuesionermu, undang karyawan mengisi, lalu tutup periode untuk melihat hasil.
+                Isi kuesioner, tunggu karyawan, lalu tutup periode untuk melihat hasil.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">

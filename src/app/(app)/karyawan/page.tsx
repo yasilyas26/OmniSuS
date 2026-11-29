@@ -15,14 +15,15 @@ export default async function EmployeesPage() {
     <>
       <PageHeader
         title="Karyawan"
-        description="Undang karyawan lewat tautan. Mereka menetapkan kata sandi sendiri."
+        description="Undang karyawan lewat email. Mereka membuat kata sandi sendiri."
       />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <Card>
           <CardHeader>
             <CardTitle>Undang karyawan</CardTitle>
             <CardDescription>
-              Salin tautan lalu kirim lewat WhatsApp atau cara lain. Tidak ada email otomatis.
+              Tautan undangan dikirim ke email karyawan. Bisa juga disalin dan dikirim lewat
+              WhatsApp.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -34,7 +35,7 @@ export default async function EmployeesPage() {
           <CardHeader>
             <CardTitle>Daftar karyawan</CardTitle>
             <CardDescription>
-              Demi anonimitas, kamu tidak dapat melihat siapa yang sudah atau belum mengisi survei.
+              Demi anonimitas, kamu tidak bisa melihat siapa yang sudah mengisi.
             </CardDescription>
           </CardHeader>
           <CardContent>

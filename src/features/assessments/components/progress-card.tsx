@@ -37,7 +37,7 @@ export function ProgressCard({
         <Progress value={employeePercent} aria-label="Progres pengisian karyawan" />
         {employeeSubmittedCount < minEmployeeResponses ? (
           <p className="text-xs text-muted-foreground">
-            Minimal {minEmployeeResponses} karyawan agar data karyawan ditampilkan secara anonim.
+            Minimal {minEmployeeResponses} karyawan agar tetap anonim.
           </p>
         ) : null}
       </div>
