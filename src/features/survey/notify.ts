@@ -2,10 +2,18 @@ import "server-only";
 
 import { env } from "@/env";
 import { assessmentsService } from "@/features/assessments";
+import { resultsService } from "@/features/results";
 import type { Member } from "@/server/member";
-import { notifyN8n } from "@/server/n8n";
+import { sendDirect } from "@/server/mailer";
+import { notifyN8n, type N8nEvent } from "@/server/n8n";
 
+import { allSubmittedEmail, resultEmail, surveySubmittedEmail } from "./email";
 import { findOwnerContact, findUserContact } from "./repository";
+
+/** Pakai n8n bila aktif dan menerima; bila tidak, aplikasi mengirim email sendiri lewat SMTP. */
+async function deliver(payload: N8nEvent) {
+  if (!(await notifyN8n(payload))) await sendDirect(payload);
+}
 
 /**
  * Notifikasi setelah kuesioner dikirim final: konfirmasi ke pengisi, dan pemberitahuan ke
@@ -20,12 +28,18 @@ export async function notifySurveySubmitted(member: Member, assessmentId: string
     ]);
 
     if (self) {
-      await notifyN8n({
+      const submittedAt = new Date();
+      await deliver({
+        email: surveySubmittedEmail({
+          name: self.name,
+          assessmentLabel: assessment.label,
+          submittedAt,
+        }),
         event: "survey.submitted",
         assessmentId,
         assessmentLabel: assessment.label,
         role: member.role,
-        submittedAt: new Date().toISOString(),
+        submittedAt: submittedAt.toISOString(),
         recipient: self,
       });
     }
@@ -34,15 +48,69 @@ export async function notifySurveySubmitted(member: Member, assessmentId: string
     const owner = await findOwnerContact(member.businessId);
     if (!owner) return;
 
-    await notifyN8n({
+    const link = `${env.APP_URL}/penilaian`;
+    await deliver({
+      email: allSubmittedEmail({
+        name: owner.name,
+        businessName: owner.businessName,
+        assessmentLabel: assessment.label,
+        link,
+      }),
       event: "assessment.all_submitted",
       assessmentId,
       assessmentLabel: assessment.label,
       businessName: owner.businessName,
-      link: `${env.APP_URL}/penilaian`,
+      link,
       recipient: { email: owner.email, name: owner.name },
     });
   } catch (error) {
     console.error("Notifikasi n8n dilewati:", error instanceof Error ? error.message : error);
+  }
+}
+
+/** Skor satu dimensi: bobot owner/karyawan sama dengan skor gabungan; salah satu kosong → pakai yang ada. */
+function blendDimension(owner: number | null, employee: number | null) {
+  if (owner === null) return employee;
+  if (employee === null) return owner;
+  return owner * env.OWNER_WEIGHT + employee * (1 - env.OWNER_WEIGHT);
+}
+
+/**
+ * Email hasil untuk owner setelah periode ditutup (skor baru ada saat itu). Hanya skor
+ * gabungan dan per dimensi; jawaban individual tidak pernah disertakan.
+ */
+export async function notifyAssessmentClosed(member: Member, assessmentId: string) {
+  try {
+    const [view, owner] = await Promise.all([
+      resultsService.getForOwner(member, assessmentId),
+      findOwnerContact(member.businessId),
+    ]);
+    if (!view || !owner) return;
+
+    const link = `${env.APP_URL}/penilaian`;
+    await deliver({
+      event: "assessment.closed",
+      assessmentId,
+      assessmentLabel: view.assessment.label,
+      businessName: owner.businessName,
+      link,
+      recipient: { email: owner.email, name: owner.name },
+      email: resultEmail({
+        name: owner.name,
+        businessName: owner.businessName,
+        assessmentLabel: view.assessment.label,
+        combinedScore: view.summary.combinedScore,
+        category: view.summary.category,
+        ownerScore: view.summary.ownerScore,
+        employeeScore: view.summary.employeeScore,
+        dimensions: view.dimensions.map((d) => ({
+          name: d.name,
+          score: blendDimension(d.ownerScore, d.employeeScore),
+        })),
+        link,
+      }),
+    });
+  } catch (error) {
+    console.error("Email hasil dilewati:", error instanceof Error ? error.message : error);
   }
 }

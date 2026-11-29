@@ -14,6 +14,12 @@ const envSchema = z.object({
   // Opsional: tanpa N8N_WEBHOOK_URL, notifikasi ke n8n dilewati.
   N8N_WEBHOOK_URL: z.url().optional(),
   N8N_WEBHOOK_SECRET: z.string().min(1).optional(),
+  // Opsional: SMTP langsung dari aplikasi, dipakai hanya bila n8n tidak aktif/terjangkau.
+  SMTP_HOST: z.string().min(1).optional(),
+  SMTP_PORT: z.coerce.number().int().default(587),
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASS: z.string().min(1).optional(),
+  MAIL_FROM: z.string().min(1).optional(),
 });
 
 function parseEnv() {
