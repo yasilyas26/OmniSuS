@@ -21,6 +21,8 @@ export const businesses = pgTable("businesses", {
   city: varchar("city", { length: 80 }).notNull(),
   employeeCount: integer("employee_count").notNull(),
   foundedYear: integer("founded_year"),
+  // Email kontak usaha (opsional): ikut menerima email hasil dan pemberitahuan periode.
+  email: varchar("email", { length: 255 }),
   isDemo: boolean("is_demo").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   // Soft delete: terisi = UMKM dianggap terhapus (DATABASE.md §4); hard delete lewat `pnpm data:purge`.

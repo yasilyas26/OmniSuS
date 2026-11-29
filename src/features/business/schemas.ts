@@ -36,6 +36,14 @@ export const businessProfileSchema = z.object({
     .min(MIN_FOUNDED_YEAR, `Tahun minimal ${MIN_FOUNDED_YEAR}.`)
     .max(new Date().getFullYear(), "Tahun tidak boleh di masa depan.")
     .nullable(),
+  // Kosong dianggap tidak diisi (null).
+  email: z
+    .string()
+    .trim()
+    .max(255, "Email maksimal 255 karakter.")
+    .pipe(z.union([z.literal(""), z.email("Format email tidak valid.")]))
+    .transform((value) => (value === "" ? null : value.toLowerCase()))
+    .nullable(),
 });
 
 export type BusinessProfileInput = z.infer<typeof businessProfileSchema>;

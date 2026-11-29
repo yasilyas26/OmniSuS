@@ -28,6 +28,7 @@ export default async function BusinessProfilePage() {
                 city: business.city,
                 employeeCount: business.employeeCount,
                 foundedYear: business.foundedYear,
+                email: business.email,
               }}
             />
           </CardContent>

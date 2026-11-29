@@ -1,6 +1,7 @@
 import "server-only";
 
 import { AppError } from "@/lib/errors";
+import { daysUntilPurge } from "@/lib/retention";
 import { writeAudit } from "@/server/audit";
 import { db } from "@/server/db/client";
 import type { Member } from "@/server/member";
@@ -56,6 +57,39 @@ export const businessService = {
 
   async listForAdmin() {
     return listBusinessesForAdmin();
+  },
+
+  /** Untuk halaman /umkm-dihapus: apakah pengguna pemilik, dan berapa hari lagi UMKM bisa dipulihkan. */
+  async deletedStatusFor(userId: string) {
+    const membership = await findMembershipByUserId(userId);
+    if (!membership) return null;
+    const business = await findBusinessById(membership.businessId);
+    if (!business?.deletedAt) return null;
+    return {
+      isOwner: membership.role === "OWNER",
+      businessName: business.name,
+      daysLeft: daysUntilPurge(business.deletedAt),
+    };
+  },
+
+  /**
+   * Pemilik memulihkan UMKM-nya sendiri selama masa tenggang. Tidak lewat `requireMembership`
+   * karena guard itu mengalihkan UMKM yang sudah dihapus; di sini yang dicek adalah keanggotaannya.
+   */
+  async restoreOwn(userId: string) {
+    const membership = await findMembershipByUserId(userId);
+    if (!membership || membership.role !== "OWNER")
+      throw new AppError("FORBIDDEN", "Hanya pemilik yang dapat memulihkan UMKM.");
+    const business = await findBusinessById(membership.businessId);
+    if (!business?.deletedAt)
+      throw new AppError("CONFLICT", "UMKM ini tidak dalam keadaan dihapus.");
+    if (daysUntilPurge(business.deletedAt) <= 0)
+      throw new AppError(
+        "FORBIDDEN",
+        "Masa pemulihan sudah lewat. Hubungi admin OmniSUS untuk bantuan.",
+      );
+    await setBusinessDeletedAt(business.id, null);
+    await writeAudit(userId, "business.restore", business.id);
   },
 
   async restore(adminUserId: string, businessId: string) {

@@ -29,7 +29,12 @@ export async function findUserContact(userId: string) {
 
 export async function findOwnerContact(businessId: string) {
   const [row] = await db
-    .select({ email: user.email, name: user.name, businessName: businesses.name })
+    .select({
+      email: user.email,
+      name: user.name,
+      businessName: businesses.name,
+      businessEmail: businesses.email,
+    })
     .from(memberships)
     .innerJoin(user, eq(user.id, memberships.userId))
     .innerJoin(businesses, eq(businesses.id, memberships.businessId))

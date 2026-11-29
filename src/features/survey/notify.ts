@@ -3,9 +3,9 @@ import "server-only";
 import { env } from "@/env";
 import { assessmentsService } from "@/features/assessments";
 import { resultsService } from "@/features/results";
-import type { Member } from "@/server/member";
 import { sendDirect } from "@/server/mailer";
-import { notifyN8n, type N8nEvent } from "@/server/n8n";
+import type { Member } from "@/server/member";
+import { type N8nEvent, notifyN8n } from "@/server/n8n";
 
 import { allSubmittedEmail, resultEmail, surveySubmittedEmail } from "./email";
 import { findOwnerContact, findUserContact } from "./repository";
@@ -13,6 +13,23 @@ import { findOwnerContact, findUserContact } from "./repository";
 /** Pakai n8n bila aktif dan menerima; bila tidak, aplikasi mengirim email sendiri lewat SMTP. */
 async function deliver(payload: N8nEvent) {
   if (!(await notifyN8n(payload))) await sendDirect(payload);
+}
+
+/**
+ * Penerima email yang ditujukan ke pemilik: pemilik sendiri, ditambah email usaha bila diisi dan
+ * berbeda dari email pemilik (tanpa membedakan huruf besar/kecil), supaya tidak terkirim dobel.
+ */
+function ownerRecipients(owner: {
+  email: string;
+  name: string;
+  businessName: string;
+  businessEmail: string | null;
+}) {
+  const recipients = [{ email: owner.email, name: owner.name }];
+  if (owner.businessEmail && owner.businessEmail.toLowerCase() !== owner.email.toLowerCase()) {
+    recipients.push({ email: owner.businessEmail, name: owner.businessName });
+  }
+  return recipients;
 }
 
 /**
@@ -49,20 +66,22 @@ export async function notifySurveySubmitted(member: Member, assessmentId: string
     if (!owner) return;
 
     const link = `${env.APP_URL}/penilaian`;
-    await deliver({
-      email: allSubmittedEmail({
-        name: owner.name,
-        businessName: owner.businessName,
+    for (const recipient of ownerRecipients(owner)) {
+      await deliver({
+        email: allSubmittedEmail({
+          name: recipient.name,
+          businessName: owner.businessName,
+          assessmentLabel: assessment.label,
+          link,
+        }),
+        event: "assessment.all_submitted",
+        assessmentId,
         assessmentLabel: assessment.label,
+        businessName: owner.businessName,
         link,
-      }),
-      event: "assessment.all_submitted",
-      assessmentId,
-      assessmentLabel: assessment.label,
-      businessName: owner.businessName,
-      link,
-      recipient: { email: owner.email, name: owner.name },
-    });
+        recipient,
+      });
+    }
   } catch (error) {
     console.error("Notifikasi n8n dilewati:", error instanceof Error ? error.message : error);
   }
@@ -88,28 +107,30 @@ export async function notifyAssessmentClosed(member: Member, assessmentId: strin
     if (!view || !owner) return;
 
     const link = `${env.APP_URL}/penilaian`;
-    await deliver({
-      event: "assessment.closed",
-      assessmentId,
-      assessmentLabel: view.assessment.label,
-      businessName: owner.businessName,
-      link,
-      recipient: { email: owner.email, name: owner.name },
-      email: resultEmail({
-        name: owner.name,
-        businessName: owner.businessName,
+    for (const recipient of ownerRecipients(owner)) {
+      await deliver({
+        event: "assessment.closed",
+        assessmentId,
         assessmentLabel: view.assessment.label,
-        combinedScore: view.summary.combinedScore,
-        category: view.summary.category,
-        ownerScore: view.summary.ownerScore,
-        employeeScore: view.summary.employeeScore,
-        dimensions: view.dimensions.map((d) => ({
-          name: d.name,
-          score: blendDimension(d.ownerScore, d.employeeScore),
-        })),
+        businessName: owner.businessName,
         link,
-      }),
-    });
+        recipient,
+        email: resultEmail({
+          name: recipient.name,
+          businessName: owner.businessName,
+          assessmentLabel: view.assessment.label,
+          combinedScore: view.summary.combinedScore,
+          category: view.summary.category,
+          ownerScore: view.summary.ownerScore,
+          employeeScore: view.summary.employeeScore,
+          dimensions: view.dimensions.map((d) => ({
+            name: d.name,
+            score: blendDimension(d.ownerScore, d.employeeScore),
+          })),
+          link,
+        }),
+      });
+    }
   } catch (error) {
     console.error("Email hasil dilewati:", error instanceof Error ? error.message : error);
   }

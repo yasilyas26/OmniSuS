@@ -35,6 +35,15 @@ export async function deleteBusinessAction(input: unknown) {
   });
 }
 
+/** Pemilik memulihkan UMKM-nya sendiri dari halaman /umkm-dihapus. */
+export async function restoreOwnBusinessAction() {
+  return toActionResult(async () => {
+    const session = await requireSession();
+    await businessService.restoreOwn(session.user.id);
+    revalidatePath("/", "layout");
+  });
+}
+
 export async function restoreBusinessAction(input: unknown) {
   return toActionResult(async () => {
     const session = await requireAdmin();

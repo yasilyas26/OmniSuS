@@ -31,7 +31,7 @@ type Props = {
   defaultValues?: BusinessProfileInput;
 };
 
-const EMPTY_VALUES = { name: "", city: "", foundedYear: null };
+const EMPTY_VALUES = { name: "", city: "", foundedYear: null, email: "" };
 
 export function BusinessForm({ mode, defaultValues }: Props) {
   const router = useRouter();
@@ -108,6 +108,18 @@ export function BusinessForm({ mode, defaultValues }: Props) {
           description="Tidak termasuk pemilik."
           error={errors.employeeCount}
           {...register("employeeCount", { valueAsNumber: true })}
+        />
+        <TextField
+          id="email"
+          label="Email usaha (opsional)"
+          type="email"
+          inputMode="email"
+          autoComplete="off"
+          description="Ikut menerima email hasil penilaian dan pemberitahuan periode."
+          error={errors.email}
+          {...register("email", {
+            setValueAs: (value: string) => (value == null ? null : value),
+          })}
         />
         <TextField
           id="foundedYear"
