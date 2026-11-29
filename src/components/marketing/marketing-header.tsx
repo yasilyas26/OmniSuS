@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
@@ -48,14 +49,14 @@ export function MarketingHeader({ m, locale }: Props) {
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
       <div
-        style={{ "--background": overHero ? HERO_BLUE : "white" } as React.CSSProperties}
+        style={overHero ? ({ "--background": HERO_BLUE } as React.CSSProperties) : undefined}
         className={cn(
           "mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-3 py-2 transition-all duration-300",
           scrolled
-            ? "bg-white text-neutral-900 shadow-md ring-1 ring-black/5"
+            ? "bg-background text-foreground shadow-md ring-1 ring-border"
             : overHero
               ? "bg-transparent text-white"
-              : "bg-transparent text-neutral-900",
+              : "bg-transparent text-foreground",
         )}
       >
         <Logo inverse={overHero} />
@@ -63,20 +64,21 @@ export function MarketingHeader({ m, locale }: Props) {
           aria-label={m.siteMenu}
           className={cn(
             "hidden items-center gap-8 text-sm transition-colors md:flex",
-            overHero ? "text-white/85" : "text-neutral-600",
+            overHero ? "text-white/85" : "text-muted-foreground",
           )}
         >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={overHero ? "hover:text-white" : "hover:text-neutral-950"}
+              className={overHero ? "hover:text-white" : "hover:text-foreground"}
             >
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle className={overHero ? "text-white ring-white/40" : undefined} />
           <LanguageSwitcher locale={locale} label={m.language} overHero={overHero} />
           <Link
             href="/daftar"
@@ -84,7 +86,7 @@ export function MarketingHeader({ m, locale }: Props) {
               "hidden rounded-full px-5 py-2.5 text-sm font-medium transition-colors md:inline-flex",
               overHero
                 ? "bg-white text-neutral-950 hover:bg-white/90"
-                : "bg-neutral-950 text-white hover:bg-neutral-800",
+                : "bg-foreground text-background hover:bg-foreground/85",
             )}
           >
             {m.getStarted}
@@ -94,20 +96,20 @@ export function MarketingHeader({ m, locale }: Props) {
               aria-label={m.openMenu}
               className={cn(
                 "flex size-10 cursor-pointer list-none items-center justify-center rounded-full",
-                overHero ? "hover:bg-white/10" : "hover:bg-neutral-100",
+                overHero ? "hover:bg-white/10" : "hover:bg-muted",
               )}
             >
               <Menu className="size-5" aria-hidden />
             </summary>
             <nav
               aria-label={m.mobileMenu}
-              className="absolute right-0 top-12 w-52 space-y-1 rounded-2xl bg-white p-2 text-neutral-900 shadow-lg ring-1 ring-black/5"
+              className="absolute right-0 top-12 w-52 space-y-1 rounded-2xl bg-popover p-2 text-popover-foreground shadow-lg ring-1 ring-border"
             >
               {[...navItems, { href: "/masuk", label: m.signIn }].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block rounded-xl px-3 py-2 text-sm hover:bg-neutral-100"
+                  className="block rounded-xl px-3 py-2 text-sm hover:bg-muted"
                 >
                   {item.label}
                 </Link>

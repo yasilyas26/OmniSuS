@@ -11,7 +11,7 @@ export function PartnerLogos({
   label: string;
 }) {
   return (
-    <section aria-label={label} className="border-b bg-white py-8">
+    <section aria-label={label} className="border-b bg-background py-8">
       <Marquee duration="35s">
         {content.items.map(({ name, icon }) => {
           const Icon = ICONS[icon];

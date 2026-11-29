@@ -50,6 +50,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -87,6 +88,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -134,6 +136,22 @@
   --primary: oklch(0.42 0.13 258);
   --primary-foreground: oklch(0.985 0 0);
   --ring: oklch(0.55 0.13 258);
+}
+
+/* Versi gelap palet dashboard: nuansa biru yang sama, tetapi gelap. Harus lebih spesifik dari
+ * `.app-shell` karena blok itu menimpa variabel tema pada elemen yang sama. */
+.dark .app-shell {
+  --background: oklch(0.17 0.012 258);
+  --card: oklch(0.21 0.013 258);
+  --popover: oklch(0.21 0.013 258);
+  --sidebar: oklch(0.2 0.014 258);
+  --muted: oklch(0.25 0.014 258);
+  --accent: oklch(0.28 0.02 258);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --primary: oklch(0.72 0.11 250);
+  --primary-foreground: oklch(0.18 0.02 258);
+  --ring: oklch(0.62 0.12 250);
 }
 
 /* Latar garis miring halus untuk bingkai kartu dashboard. */

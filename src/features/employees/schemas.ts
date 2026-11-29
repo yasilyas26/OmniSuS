@@ -19,6 +19,8 @@ export const setEmployeeStatusSchema = z.object({
   status: z.enum(["ACTIVE", "DISABLED"]),
 });
 
+export const removeEmployeeSchema = z.object({ membershipId: z.uuid() });
+
 export const cancelInvitationSchema = z.object({ invitationId: z.uuid() });
 
 export type InviteEmployeeInput = z.infer<typeof inviteEmployeeSchema>;

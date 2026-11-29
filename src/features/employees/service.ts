@@ -4,6 +4,7 @@ import "server-only";
 import { env } from "@/env";
 import { AppError } from "@/lib/errors";
 import { generateToken, hashToken } from "@/lib/token";
+import { writeAudit } from "@/server/audit";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
 import type { Member } from "@/server/member";
@@ -14,6 +15,7 @@ import {
   deletePendingInvitationsForEmail,
   deleteUserById,
   findBusinessNameById,
+  findEmployeeUserId,
   findInvitationByTokenHash,
   findUserIdByEmail,
   insertEmployeeMembership,
@@ -95,6 +97,18 @@ export const employeesService = {
     assertOwner(member);
     const updated = await updateEmployeeStatusForBusiness(membershipId, member.businessId, status);
     if (!updated) throw new AppError("NOT_FOUND", "Karyawan tidak ditemukan.");
+  },
+
+  /**
+   * Hapus permanen akun karyawan. Keanggotaan, sesi, dan jawabannya ikut terhapus (cascade); skor
+   * periode yang sudah ditutup tersimpan terpisah sehingga tidak berubah. Email-nya bisa diundang lagi.
+   */
+  async remove(member: Member, membershipId: string) {
+    assertOwner(member);
+    const userId = await findEmployeeUserId(membershipId, member.businessId);
+    if (!userId) throw new AppError("NOT_FOUND", "Karyawan tidak ditemukan.");
+    await deleteUserById(userId);
+    await writeAudit(member.userId, "employee.delete", membershipId);
   },
 
   /** Untuk halaman undangan: tampilkan konteks tanpa membuka rahasia apa pun. */

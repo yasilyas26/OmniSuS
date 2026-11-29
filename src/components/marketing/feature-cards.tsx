@@ -10,7 +10,7 @@ export function FeatureCards({ items }: { items: readonly Item[] }) {
         const Icon = ICONS[icon];
         return (
           <li key={title} className="rounded-3xl bg-muted/60 p-7">
-            <span className="flex size-12 items-center justify-center rounded-full bg-neutral-950 text-white">
+            <span className="flex size-12 items-center justify-center rounded-full bg-foreground text-background">
               <Icon className="size-5" aria-hidden />
             </span>
             <h3 className="mt-6 text-lg font-medium">{title}</h3>

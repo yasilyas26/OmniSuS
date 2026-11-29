@@ -30,6 +30,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   "dimension.update": "Mengubah faktor",
   "landing.save": "Mengubah konten landing",
   "landing.reset": "Mengembalikan konten landing ke bawaan",
+  "employee.delete": "Karyawan dihapus",
   "business.soft_delete": "UMKM dihapus (soft delete)",
   "business.restore": "UMKM dipulihkan",
   "business.hard_delete": "UMKM dihapus permanen (hard delete)",

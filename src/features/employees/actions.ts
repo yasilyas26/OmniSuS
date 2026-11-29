@@ -10,6 +10,7 @@ import {
   acceptInvitationSchema,
   cancelInvitationSchema,
   inviteEmployeeSchema,
+  removeEmployeeSchema,
   setEmployeeStatusSchema,
 } from "./schemas";
 import { employeesService } from "./service";
@@ -38,6 +39,15 @@ export async function setEmployeeStatusAction(input: unknown) {
     const member = await requireRole("OWNER");
     const { membershipId, status } = setEmployeeStatusSchema.parse(input);
     await employeesService.setStatus(member, membershipId, status);
+    revalidatePath("/karyawan");
+  });
+}
+
+export async function removeEmployeeAction(input: unknown) {
+  return toActionResult(async () => {
+    const member = await requireRole("OWNER");
+    const { membershipId } = removeEmployeeSchema.parse(input);
+    await employeesService.remove(member, membershipId);
     revalidatePath("/karyawan");
   });
 }

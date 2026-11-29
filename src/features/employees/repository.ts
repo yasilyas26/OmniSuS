@@ -104,6 +104,21 @@ export async function updateEmployeeStatusForBusiness(
   return rows.length > 0;
 }
 
+/** Id akun karyawan (bukan pemilik) pada UMKM ini; undefined bila bukan karyawan UMKM tersebut. */
+export async function findEmployeeUserId(membershipId: string, businessId: string) {
+  const [row] = await db
+    .select({ userId: memberships.userId })
+    .from(memberships)
+    .where(
+      and(
+        eq(memberships.id, membershipId),
+        eq(memberships.businessId, businessId),
+        eq(memberships.role, "EMPLOYEE"),
+      ),
+    );
+  return row?.userId;
+}
+
 /** Pencarian lewat hash token: token itu sendiri adalah rahasia, jadi tidak di-scope tenant. */
 export async function findInvitationByTokenHash(tokenHash: string) {
   const [row] = await db.select().from(invitations).where(eq(invitations.tokenHash, tokenHash));

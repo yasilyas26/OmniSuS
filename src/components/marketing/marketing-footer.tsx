@@ -36,7 +36,7 @@ export function MarketingFooter({ content, m }: Props) {
   ];
 
   return (
-    <footer className="border-t bg-white">
+    <footer className="border-t bg-background">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-10">
           <FullLogo />
@@ -55,7 +55,7 @@ export function MarketingFooter({ content, m }: Props) {
               />
               <button
                 type="submit"
-                className="rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+                className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-foreground/85"
               >
                 {footer.getStarted}
               </button>

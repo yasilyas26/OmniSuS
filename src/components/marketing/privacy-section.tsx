@@ -20,7 +20,7 @@ export function PrivacySection({
 
   return (
     <section id="privasi" className="scroll-mt-24 px-2 py-24 sm:px-3">
-      <div className="w-full space-y-12 rounded-[2rem] bg-neutral-950 px-6 py-16 text-white sm:px-12">
+      <div className="w-full space-y-12 rounded-[2rem] bg-neutral-950 px-6 py-16 text-white dark:bg-neutral-900 dark:ring-1 dark:ring-white/10 sm:px-12">
         <SectionHeading
           tone="inverse"
           eyebrow={eyebrow}

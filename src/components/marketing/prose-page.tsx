@@ -21,7 +21,7 @@ export function ProseSection({ title, children }: { title: string; children: Rea
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="space-y-3 leading-relaxed text-neutral-700 [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">
+      <div className="space-y-3 leading-relaxed text-foreground/80 [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">
         {children}
       </div>
     </section>

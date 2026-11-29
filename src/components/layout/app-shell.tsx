@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LogoutButton } from "@/features/auth";
 
 import { AppBreadcrumb } from "./app-breadcrumb";
@@ -36,6 +37,7 @@ export function AppShell({
         <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-dashed px-4 py-3 md:px-8">
           <AppBreadcrumb root={root} groups={groups} />
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             {headerLink ? (
               <Link
                 href={headerLink.href}

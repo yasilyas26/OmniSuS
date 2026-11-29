@@ -20,12 +20,12 @@ function TestimonialCard({ item }: { item: Testimonial }) {
     <li className="relative mt-8 flex w-80 shrink-0 flex-col rounded-[2rem] bg-muted/60 px-7 pb-6 pt-12 sm:w-[22rem]">
       <span
         aria-hidden
-        className="absolute -top-8 left-7 flex size-16 items-center justify-center rounded-full bg-neutral-950 text-lg font-medium text-white ring-4 ring-background"
+        className="absolute -top-8 left-7 flex size-16 items-center justify-center rounded-full bg-foreground text-background text-lg font-medium text-white ring-4 ring-background"
       >
         {initials(item.name)}
       </span>
       <Quote className="size-7 fill-neutral-950" aria-hidden />
-      <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-neutral-700">
+      <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-foreground/80">
         {item.quote}
       </blockquote>
       <p className="mt-6 text-sm font-medium">{item.name}</p>

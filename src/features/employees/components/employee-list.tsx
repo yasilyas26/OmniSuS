@@ -62,6 +62,7 @@ export function EmployeeList({ employees, pendingInvitations }: Props) {
               <EmployeeRowActions
                 kind="employee"
                 membershipId={employee.membershipId}
+                name={employee.name}
                 status={employee.status}
               />
             </TableCell>

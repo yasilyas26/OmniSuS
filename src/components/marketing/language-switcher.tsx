@@ -18,7 +18,7 @@ export function LanguageSwitcher({ locale, label, overHero }: Props) {
       aria-label={label}
       className={cn(
         "flex rounded-full p-0.5 text-xs font-semibold ring-1 transition-colors",
-        overHero ? "ring-white/40" : "ring-neutral-300",
+        overHero ? "ring-white/40" : "ring-border",
       )}
     >
       {LOCALES.map((option) => {
@@ -35,10 +35,10 @@ export function LanguageSwitcher({ locale, label, overHero }: Props) {
               active
                 ? overHero
                   ? "bg-white text-neutral-950"
-                  : "bg-neutral-950 text-white"
+                  : "bg-foreground text-background"
                 : overHero
                   ? "text-white/85 hover:text-white"
-                  : "text-neutral-600 hover:text-neutral-950",
+                  : "text-muted-foreground hover:text-foreground",
             )}
           >
             {option}
