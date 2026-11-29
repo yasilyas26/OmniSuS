@@ -5,6 +5,9 @@ export type RenderedEmail = { subject: string; html: string; text: string };
 const BRAND = "OmniSUS";
 const INK = "#0f172a";
 const MUTED = "#64748b";
+// Biru merek OmniSUS: padanan hex dari --primary dashboard (oklch(0.42 0.13 258)).
+const BRAND_COLOR = "#174a92";
+const BRAND_SOFT = "#ebf4ff";
 
 // Hijau = sehat, kuning = cukup, merah = perlu perhatian.
 const CATEGORY_STYLE: Record<ResultCategory, { color: string; soft: string; message: string }> = {
@@ -77,11 +80,11 @@ export function surveySubmittedEmail(params: {
   const subject = `Kuesioner "${params.assessmentLabel}" sudah kami terima`;
   const html = layout({
     preheader: "Jawaban Anda sudah tersimpan.",
-    accent: "#2563eb",
+    accent: BRAND_COLOR,
     body: `${greeting(params.name)}
 <h1 style="margin:0 0 12px;font-size:22px;">Jawaban Anda sudah kami terima</h1>
 <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">Terima kasih sudah mengisi kuesioner penilaian <strong>${escapeHtml(params.assessmentLabel)}</strong> pada ${escapeHtml(when)} WIB.</p>
-<p style="margin:0;padding:14px 16px;background:#eff6ff;border-radius:8px;font-size:14px;line-height:1.6;color:#1e40af;">Jawaban yang sudah dikirim final tidak dapat diubah.</p>`,
+<p style="margin:0;padding:14px 16px;background:${BRAND_SOFT};border-radius:8px;font-size:14px;line-height:1.6;color:${BRAND_COLOR};">Jawaban yang sudah dikirim final tidak dapat diubah.</p>`,
   });
   const text = `Halo ${params.name},\n\nTerima kasih, jawaban kuesioner "${params.assessmentLabel}" sudah kami terima pada ${when} WIB.\nJawaban yang sudah dikirim final tidak dapat diubah.\n\n${BRAND}`;
   return { subject, html, text };
@@ -96,11 +99,11 @@ export function allSubmittedEmail(params: {
   const subject = `Semua kuesioner "${params.assessmentLabel}" sudah terisi`;
   const html = layout({
     preheader: "Periode siap ditutup untuk melihat hasil.",
-    accent: "#2563eb",
+    accent: BRAND_COLOR,
     body: `${greeting(params.name)}
 <h1 style="margin:0 0 12px;font-size:22px;">Semua kuesioner sudah terisi</h1>
 <p style="margin:0;font-size:15px;line-height:1.6;color:#334155;">Pemilik dan seluruh karyawan <strong>${escapeHtml(params.businessName)}</strong> sudah mengirim kuesioner untuk periode <strong>${escapeHtml(params.assessmentLabel)}</strong>. Tutup periode untuk melihat skor dan rekomendasinya.</p>
-${button("Buka halaman penilaian", params.link, "#2563eb")}`,
+${button("Buka halaman penilaian", params.link, BRAND_COLOR)}`,
   });
   const text = `Halo ${params.name},\n\nPemilik dan seluruh karyawan ${params.businessName} sudah mengirim kuesioner "${params.assessmentLabel}".\nTutup periode untuk melihat hasilnya:\n${params.link}\n\n${BRAND}`;
   return { subject, html, text };
