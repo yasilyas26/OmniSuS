@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
-import { notifyAssessmentClosed } from "@/features/survey";
+import { notifyAssessmentClosed, notifyAssessmentOpened } from "@/features/survey";
 import { toActionResult } from "@/lib/action";
 import { requireRole } from "@/server/guards";
 
@@ -15,6 +15,7 @@ export async function openAssessmentAction(input: unknown) {
     const member = await requireRole("OWNER");
     const data = openAssessmentSchema.parse(input);
     const assessment = await assessmentsService.open(member, data);
+    after(() => notifyAssessmentOpened(member, assessment.assessmentId));
     revalidatePath("/penilaian");
     revalidatePath("/dashboard");
     return assessment;

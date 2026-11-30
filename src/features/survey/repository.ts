@@ -49,6 +49,21 @@ export async function findOwnerContact(businessId: string) {
   return row ?? null;
 }
 
+/** Karyawan aktif satu usaha untuk email pemberitahuan; hanya nama dan email. */
+export async function findActiveEmployeeContacts(businessId: string) {
+  return db
+    .select({ email: user.email, name: user.name })
+    .from(memberships)
+    .innerJoin(user, eq(user.id, memberships.userId))
+    .where(
+      and(
+        eq(memberships.businessId, businessId),
+        eq(memberships.role, "EMPLOYEE"),
+        eq(memberships.status, "ACTIVE"),
+      ),
+    );
+}
+
 export async function findActiveInstrument(role: "OWNER" | "EMPLOYEE") {
   const [row] = await db
     .select()

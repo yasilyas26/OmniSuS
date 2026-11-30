@@ -54,6 +54,33 @@ export function surveySubmittedEmail(params: {
   return { subject, html, text };
 }
 
+export function assessmentOpenedEmail(params: {
+  name: string;
+  businessName: string;
+  assessmentLabel: string;
+  link: string;
+}): RenderedEmail {
+  const subject = `Periode penilaian "${params.assessmentLabel}" dibuka, mohon isi kuesioner`;
+  const html = layout({
+    preheader: "Luangkan beberapa menit untuk mengisi kuesioner.",
+    accent: BRAND_COLOR,
+    body: `${greeting(params.name)}
+<h1 style="margin:0 0 12px;font-size:22px;">Mohon isi kuesioner penilaian</h1>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;"><strong>${escapeHtml(params.businessName)}</strong> baru membuka periode penilaian <strong>${escapeHtml(params.assessmentLabel)}</strong>. Silakan isi kuesionernya selagi periode masih terbuka.</p>
+<p style="margin:0;padding:14px 16px;background:${BRAND_SOFT};border-radius:8px;font-size:14px;line-height:1.6;color:${BRAND_COLOR};">Jawaban Anda bersifat rahasia dan tidak ditampilkan per orang kepada pemilik.</p>
+${button("Isi kuesioner sekarang", params.link, BRAND_COLOR)}`,
+  });
+  const text = `Halo ${params.name},
+
+${params.businessName} membuka periode penilaian "${params.assessmentLabel}". Mohon isi kuesionernya:
+${params.link}
+
+Jawaban Anda bersifat rahasia dan tidak ditampilkan per orang kepada pemilik.
+
+${BRAND}`;
+  return { subject, html, text };
+}
+
 export function allSubmittedEmail(params: {
   name: string;
   businessName: string;

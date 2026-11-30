@@ -34,6 +34,14 @@ export type N8nEvent = (
       recipient: Recipient;
     }
   | {
+      event: "assessment.opened";
+      assessmentId: string;
+      assessmentLabel: string;
+      businessName: string;
+      link: string;
+      recipient: Recipient;
+    }
+  | {
       event: "assessment.closed";
       assessmentId: string;
       assessmentLabel: string;

@@ -6,8 +6,13 @@ import { resultsService } from "@/features/results";
 import { deliver } from "@/server/deliver";
 import type { Member } from "@/server/member";
 
-import { allSubmittedEmail, resultEmail, surveySubmittedEmail } from "./email";
-import { findOwnerContact, findUserContact } from "./repository";
+import {
+  allSubmittedEmail,
+  assessmentOpenedEmail,
+  resultEmail,
+  surveySubmittedEmail,
+} from "./email";
+import { findActiveEmployeeContacts, findOwnerContact, findUserContact } from "./repository";
 
 /**
  * Penerima email yang ditujukan ke pemilik: pemilik sendiri, ditambah email usaha bila diisi dan
@@ -78,6 +83,49 @@ export async function notifySurveySubmitted(member: Member, assessmentId: string
     }
   } catch (error) {
     console.error("Notifikasi n8n dilewati:", error instanceof Error ? error.message : error);
+  }
+}
+
+/**
+ * Ajakan mengisi kuesioner ke semua karyawan aktif saat pemilik membuka periode. Pemilik tidak
+ * diberi email karena dialah yang membuka. Dipanggil lewat `after()`; kegagalan tidak boleh
+ * membatalkan pembukaan periode, dan satu penerima gagal tidak menghentikan yang lain.
+ */
+export async function notifyAssessmentOpened(member: Member, assessmentId: string) {
+  try {
+    const [assessment, owner, employees] = await Promise.all([
+      assessmentsService.getForMember(member, assessmentId),
+      findOwnerContact(member.businessId),
+      findActiveEmployeeContacts(member.businessId),
+    ]);
+    if (!owner) return;
+
+    const link = `${env.APP_URL}/penilaian`;
+    for (const recipient of employees) {
+      try {
+        await deliver({
+          event: "assessment.opened",
+          assessmentId,
+          assessmentLabel: assessment.label,
+          businessName: owner.businessName,
+          link,
+          recipient,
+          email: assessmentOpenedEmail({
+            name: recipient.name,
+            businessName: owner.businessName,
+            assessmentLabel: assessment.label,
+            link,
+          }),
+        });
+      } catch (error) {
+        console.error("Email ajakan dilewati:", error instanceof Error ? error.message : error);
+      }
+    }
+  } catch (error) {
+    console.error(
+      "Notifikasi periode dibuka dilewati:",
+      error instanceof Error ? error.message : error,
+    );
   }
 }
 
