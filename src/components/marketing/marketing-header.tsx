@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
@@ -78,7 +77,6 @@ export function MarketingHeader({ m, locale }: Props) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle className={overHero ? "text-white ring-white/40" : undefined} />
           <LanguageSwitcher locale={locale} label={m.language} overHero={overHero} />
           <Link
             href="/daftar"

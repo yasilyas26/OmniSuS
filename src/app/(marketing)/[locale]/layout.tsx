@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { HtmlLang } from "@/components/marketing/html-lang";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { ForceLightTheme } from "@/components/theme/force-light-theme";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { siteContentService } from "@/features/site-content";
 import { LOCALES, isLocale } from "@/lib/i18n/config";
@@ -23,6 +24,7 @@ export default async function MarketingLayout({ children, params }: LayoutProps<
   return (
     <div className="relative flex flex-1 flex-col">
       <HtmlLang locale={locale} />
+      <ForceLightTheme />
       <MarketingHeader m={m.nav} locale={locale} />
       <main className="flex-1">{children}</main>
       <MarketingFooter content={content.footer} m={m} />
