@@ -40,7 +40,7 @@ export function ChatWidget({ locale }: { locale: Locale }) {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading, open]);
 
   async function send(event: React.FormEvent) {
@@ -70,61 +70,93 @@ export function ChatWidget({ locale }: { locale: Locale }) {
 
   return (
     <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
-      {open && (
-        <section
-          aria-label={t.title}
-          className="bg-background flex h-[28rem] max-h-[75vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border shadow-xl"
+      <section
+        aria-label={t.title}
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(
+          "bg-background flex h-[28rem] max-h-[75vh] w-[calc(100vw-2rem)] max-w-sm origin-bottom-right flex-col overflow-hidden rounded-3xl border shadow-2xl",
+          "transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.32,1.25,0.5,1)] motion-reduce:transition-none",
+          open
+            ? "translate-y-0 scale-100 opacity-100 blur-0"
+            : "pointer-events-none translate-y-4 scale-75 opacity-0 blur-sm",
+        )}
+      >
+        <header className="bg-primary text-primary-foreground flex items-center justify-between px-4 py-3">
+          <h2 className="text-sm font-semibold">{t.title}</h2>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t.close}>
+            <X className="size-4" />
+          </button>
+        </header>
+
+        <div
+          ref={listRef}
+          className="flex-1 space-y-2 overflow-y-auto p-4 text-sm"
+          aria-live="polite"
         >
-          <header className="bg-primary text-primary-foreground flex items-center justify-between px-4 py-3">
-            <h2 className="text-sm font-semibold">{t.title}</h2>
-            <button type="button" onClick={() => setOpen(false)} aria-label={t.close}>
-              <X className="size-4" />
-            </button>
-          </header>
-
-          <div
-            ref={listRef}
-            className="flex-1 space-y-2 overflow-y-auto p-4 text-sm"
-            aria-live="polite"
-          >
-            <Bubble role="assistant">{t.greeting}</Bubble>
-            {messages.map((message, index) => (
-              <Bubble key={index} role={message.role}>
-                {message.content}
-              </Bubble>
-            ))}
-            {loading && <p className="text-muted-foreground text-xs">{t.typing}</p>}
-          </div>
-
-          <form onSubmit={send} className="flex gap-2 border-t p-3">
-            <input
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              placeholder={t.placeholder}
-              maxLength={1000}
-              aria-label={t.placeholder}
-              className="bg-background focus-visible:ring-ring flex-1 rounded-md border px-3 py-2 text-sm outline-none focus-visible:ring-2"
-            />
-            <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              aria-label={t.send}
-              className="bg-primary text-primary-foreground rounded-md px-3 disabled:opacity-50"
+          <Bubble role="assistant">{t.greeting}</Bubble>
+          {messages.map((message, index) => (
+            <Bubble key={index} role={message.role}>
+              {message.content}
+            </Bubble>
+          ))}
+          {loading && (
+            <div
+              data-role="assistant"
+              role="status"
+              aria-label={t.typing}
+              className="chat-bubble-in bg-muted flex w-fit items-center gap-1 rounded-[1.25rem] rounded-bl-md px-4 py-3"
             >
-              <Send className="size-4" />
-            </button>
-          </form>
-        </section>
-      )}
+              {[0, 1, 2].map((dot) => (
+                <span
+                  key={dot}
+                  className="chat-typing-dot bg-muted-foreground size-2 rounded-full"
+                  style={{ animationDelay: `${dot * 150}ms` }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <form onSubmit={send} className="flex gap-2 border-t p-3">
+          <input
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder={t.placeholder}
+            maxLength={1000}
+            aria-label={t.placeholder}
+            className="bg-background focus-visible:ring-ring flex-1 rounded-full border px-4 py-2 text-sm transition-shadow outline-none focus-visible:ring-2"
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim()}
+            aria-label={t.send}
+            className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-full transition-[transform,opacity] duration-200 active:scale-90 disabled:scale-90 disabled:opacity-40"
+          >
+            <Send className="size-4" />
+          </button>
+        </form>
+      </section>
 
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? t.close : t.open}
         aria-expanded={open}
-        className="bg-primary text-primary-foreground flex size-14 items-center justify-center rounded-full shadow-lg transition hover:scale-105"
+        className="bg-primary text-primary-foreground relative flex size-14 items-center justify-center rounded-full shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-90"
       >
-        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
+        <MessageCircle
+          className={cn(
+            "absolute size-6 transition-all duration-300",
+            open ? "scale-50 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
+          )}
+        />
+        <X
+          className={cn(
+            "absolute size-6 transition-all duration-300",
+            open ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0",
+          )}
+        />
       </button>
     </div>
   );
@@ -133,9 +165,12 @@ export function ChatWidget({ locale }: { locale: Locale }) {
 function Bubble({ role, children }: { role: Message["role"]; children: React.ReactNode }) {
   return (
     <div
+      data-role={role}
       className={cn(
-        "max-w-[85%] rounded-2xl px-3 py-2 whitespace-pre-wrap",
-        role === "user" ? "bg-primary text-primary-foreground ml-auto" : "bg-muted",
+        "chat-bubble-in w-fit max-w-[80%] rounded-[1.25rem] px-3.5 py-2 whitespace-pre-wrap",
+        role === "user"
+          ? "bg-primary text-primary-foreground ml-auto rounded-br-md"
+          : "bg-muted rounded-bl-md",
       )}
     >
       {children}
