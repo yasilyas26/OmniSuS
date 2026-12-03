@@ -20,6 +20,12 @@ const envSchema = z.object({
   SMTP_USER: z.string().min(1).optional(),
   SMTP_PASS: z.string().min(1).optional(),
   MAIL_FROM: z.string().min(1).optional(),
+  // Opsional: chatbot landing. Jalur utama lewat webhook n8n; bila mati, aplikasi memanggil LLM
+  // langsung (API kompatibel OpenAI: Groq, OpenRouter, Gemini, OpenAI).
+  N8N_CHAT_WEBHOOK_URL: z.url().optional(),
+  LLM_API_URL: z.url().default("https://api.groq.com/openai/v1/chat/completions"),
+  LLM_API_KEY: z.string().min(1).optional(),
+  LLM_MODEL: z.string().min(1).default("llama-3.3-70b-versatile"),
 });
 
 function parseEnv() {

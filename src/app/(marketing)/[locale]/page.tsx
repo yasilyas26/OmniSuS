@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { AboutSection } from "@/components/marketing/about-section";
 import { BenefitSection } from "@/components/marketing/benefit-section";
+import { ChatWidget } from "@/components/marketing/chat-widget";
 import { CoreFeaturesSection } from "@/components/marketing/core-features-section";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { Hero } from "@/components/marketing/hero";
@@ -63,6 +64,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Reveal>
         <CtaSection content={content.cta} />
       </Reveal>
+      <ChatWidget locale={locale} />
     </>
   );
 }
