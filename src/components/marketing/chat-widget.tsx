@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; sig?: string };
 
 const TEXT = {
   id: {
@@ -58,9 +58,13 @@ export function ChatWidget({ locale }: { locale: Locale }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ locale, messages: next }),
       });
-      const data = (await response.json()) as { reply?: string; message?: string };
-      const reply = response.ok && data.reply ? data.reply : (data.message ?? t.error);
-      setMessages([...next, { role: "assistant", content: reply }]);
+      const data = (await response.json()) as { reply?: string; sig?: string; message?: string };
+      setMessages([
+        ...next,
+        response.ok && data.reply
+          ? { role: "assistant", content: data.reply, sig: data.sig }
+          : { role: "assistant", content: data.message ?? t.error },
+      ]);
     } catch {
       setMessages([...next, { role: "assistant", content: t.error }]);
     } finally {
@@ -123,7 +127,7 @@ export function ChatWidget({ locale }: { locale: Locale }) {
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder={t.placeholder}
-            maxLength={1000}
+            maxLength={500}
             aria-label={t.placeholder}
             className="bg-background focus-visible:ring-ring flex-1 rounded-full border px-4 py-2 text-sm transition-shadow outline-none focus-visible:ring-2"
           />
