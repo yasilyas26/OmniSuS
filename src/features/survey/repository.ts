@@ -85,6 +85,7 @@ export async function loadQuestionsWithOptions(instrumentId: string) {
       type: questions.type,
       text: questions.text,
       allowNotApplicable: questions.allowNotApplicable,
+      polarity: questions.polarity,
       sortOrder: questions.sortOrder,
       dimensionId: questions.dimensionId,
       dimensionName: dimensions.name,

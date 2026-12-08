@@ -17,7 +17,7 @@ import {
   upsertAnswers,
 } from "./repository";
 import type { SubmitSurveyInput } from "./schemas";
-import type { AnswerValue, SurveyFormData, SurveyStep } from "./types";
+import type { AnswerEntry, AnswerValue, SurveyFormData, SurveyStep } from "./types";
 import { type QuestionRule, assertComplete, validateAnswers } from "./validate";
 
 type QuestionRows = Awaited<ReturnType<typeof loadQuestionsWithOptions>>;
@@ -64,6 +64,22 @@ function toRules(rows: QuestionRows): QuestionRule[] {
     allowNotApplicable: row.allowNotApplicable,
     optionIds: row.options.map((option) => option.id),
   }));
+}
+
+export type DemoPreset = "HEALTHY" | "NEUTRAL" | "AT_RISK";
+
+/**
+ * Nilai Likert (1–5) untuk butir POSITIF per preset demo. Butir NEGATIF dicerminkan (6 − nilai).
+ * Preset netral pemilik sengaja bervariasi (keuangan rendah, operasional sedang) agar rekomendasi
+ * AI punya prioritas yang jelas.
+ */
+function demoLikert(preset: DemoPreset, role: Member["role"], key: string): number {
+  if (preset === "HEALTHY") return 5;
+  if (preset === "AT_RISK") return 1;
+  if (role === "EMPLOYEE") return 3;
+  if (key.startsWith("O-FN")) return 2;
+  if (key.startsWith("O-RO")) return 3;
+  return 4;
 }
 
 type AnswerRow = Awaited<ReturnType<typeof loadOwnAnswers>>[number];
@@ -150,5 +166,36 @@ export const surveyService = {
         throw new AppError("CONFLICT", "Jawaban sudah dikirim final.");
       }
     });
+  },
+
+  /** Isi otomatis lalu kirim final kuesioner milik pengguna (halaman demo tersembunyi). */
+  async demoFill(member: Member, preset: DemoPreset) {
+    const assessment = await assessmentsService.getOpen(member);
+    if (!assessment) throw new AppError("NOT_FOUND", "Tidak ada periode penilaian yang terbuka.");
+
+    const existing = await findOwnResponse(assessment.id, member.userId);
+    const instrument = existing
+      ? await findInstrumentById(existing.instrumentId)
+      : await findActiveInstrument(member.role);
+    if (!instrument) throw new AppError("NOT_FOUND", "Kuesioner belum tersedia.");
+
+    const answers: AnswerEntry[] = [];
+    for (const row of await loadQuestionsWithOptions(instrument.id)) {
+      if (row.type === "LIKERT") {
+        const value = demoLikert(preset, member.role, row.key);
+        answers.push({
+          kind: "likert",
+          questionId: row.id,
+          value: row.polarity === "NEGATIVE" ? 6 - value : value,
+        });
+      } else if (row.type === "BOOLEAN") {
+        answers.push({ kind: "boolean", questionId: row.id, value: true });
+      } else if (row.options[0]) {
+        answers.push({ kind: "choice", questionId: row.id, optionId: row.options[0].id });
+      }
+    }
+
+    await this.save(member, { assessmentId: assessment.id, answers, final: true });
+    return assessment.id;
   },
 };
