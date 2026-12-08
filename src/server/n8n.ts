@@ -7,6 +7,17 @@ const TIMEOUT_MS = 5000;
 
 type Recipient = { email: string; name: string };
 
+export type AssessmentInsights = {
+  combinedScore: number;
+  category: string;
+  ownerScore: number;
+  employeeScore: number | null;
+  employeeRespondents: number;
+  dimensions: { name: string; score: number | null; gap: number | null }[];
+  /** Butir dengan beda owner vs rata-rata karyawan; hanya bila responden karyawan cukup. */
+  crossChecks: { statement: string; ownerValue: number; employeeMean: number }[];
+};
+
 export type { RenderedEmail };
 
 export type N8nEvent = (
@@ -48,6 +59,8 @@ export type N8nEvent = (
       businessName: string;
       link: string;
       recipient: Recipient;
+      /** Data agregat (skala 0–100) untuk rekomendasi AI di n8n; tanpa jawaban individual. */
+      insights: AssessmentInsights;
     }
 ) & { email: RenderedEmail };
 

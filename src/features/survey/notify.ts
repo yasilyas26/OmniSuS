@@ -5,6 +5,7 @@ import { assessmentsService } from "@/features/assessments";
 import { resultsService } from "@/features/results";
 import { deliver } from "@/server/deliver";
 import type { Member } from "@/server/member";
+import type { AssessmentInsights } from "@/server/n8n";
 
 import {
   allSubmittedEmail,
@@ -149,6 +150,23 @@ export async function notifyAssessmentClosed(member: Member, assessmentId: strin
     if (!view || !owner) return;
 
     const link = `${env.APP_URL}/penilaian`;
+    const insights: AssessmentInsights = {
+      combinedScore: view.summary.combinedScore,
+      category: view.summary.category,
+      ownerScore: view.summary.ownerScore,
+      employeeScore: view.summary.employeeScore,
+      employeeRespondents: view.summary.employeeRespondents,
+      dimensions: view.dimensions.map((d) => ({
+        name: d.name,
+        score: blendDimension(d.ownerScore, d.employeeScore),
+        gap: d.gap,
+      })),
+      crossChecks: view.crossChecks.flatMap((c) =>
+        c.ownerValue !== null && c.employeeMean !== null
+          ? [{ statement: c.statement, ownerValue: c.ownerValue, employeeMean: c.employeeMean }]
+          : [],
+      ),
+    };
     for (const recipient of ownerRecipients(owner)) {
       await deliver({
         event: "assessment.closed",
@@ -157,6 +175,7 @@ export async function notifyAssessmentClosed(member: Member, assessmentId: strin
         businessName: owner.businessName,
         link,
         recipient,
+        insights,
         email: resultEmail({
           name: recipient.name,
           businessName: owner.businessName,
